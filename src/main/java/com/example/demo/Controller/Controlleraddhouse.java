@@ -7,7 +7,11 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 @RestController
-@CrossOrigin(origins = "https://nestfinderfrontend.vercel.app")
+@CrossOrigin(origins = {
+    "https://nestfinderfrontend.vercel.app", // Production
+    "http://localhost:5173",                 // Local development
+    "http://localhost:3000"                  // Alternative local port
+})
 public class Controlleraddhouse {
     @Autowired
 
