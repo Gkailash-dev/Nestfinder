@@ -49,6 +49,7 @@ public class WebSecurityConfigration {
                         "/who",
                         "/search",
                         "/counts",
+                        "/api/ai/property-search",
                         "/admin/getuser"
                 ).permitAll()
 
