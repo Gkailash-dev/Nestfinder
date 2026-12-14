@@ -21,10 +21,10 @@ public class GeminiTextGenerator implements AiTextGenerator {
     private final long timeoutSeconds;
 
     public GeminiTextGenerator(ChatClient.Builder builder,
-                               @Value("${GOOGLE_API_KEY:}") String apiKey,
+                               @Value("${spring.ai.google.genai.api-key:}") String apiKey,
                                @Value("${nestfinder.ai.timeout-seconds:20}") long timeoutSeconds) {
         this.chatClient = builder.build();
-        this.configured = apiKey != null && !apiKey.isBlank();
+        this.configured = apiKey != null && !apiKey.isBlank() && !"not-configured".equals(apiKey);
         this.timeoutSeconds = timeoutSeconds;
     }
 
